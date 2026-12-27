@@ -4,11 +4,12 @@
 .row{display:flex;gap:6px;margin-bottom:8px;align-items:end}label{flex:1}
 input,button{width:100%;height:36px;border:0;border-radius:6px;font:600 14px system-ui}
 input{background:#353a4f;color:#fff;text-align:center}button{color:#fff;cursor:pointer}
-#sub{background:#b3261e}#add{background:#23803c}#tmp{background:#1f6fd1}#set{background:#555c78}
+#sub{background:#b3261e}#add{background:#23803c}#tmp{background:#1f6fd1}#set,#del{background:#555c78}
 .c button{height:30px;font-size:11px;border:2px solid transparent}.c button[aria-pressed=true]{border-color:#fff;outline:2px solid #000;outline-offset:-4px}
 #msg{min-height:16px;color:#ffb4ab}
 </style>
-<div class="row"><label>Vida atual<input id="hp" type="number" inputmode="numeric" min="0"></label><label>Máxima<input id="max" type="number" inputmode="numeric" min="1"></label><label><button id="set">Salvar</button></label></div>
+<div class="row"><label>Vida atual<input id="hp" type="number" inputmode="numeric" min="0"></label><label>Máxima<input id="max" type="number" inputmode="numeric" min="1"></label><label>Temporária<input id="temp" type="number" inputmode="numeric" min="0"></label></div>
+<div class="row"><button id="set">Salvar valores</button><button id="del">Remover barra</button></div>
 <div class="row"><label>Quantidade<input id="n" type="number" inputmode="numeric" min="1" value="1"></label></div>
 <div class="row"><button id="sub">Subtrair</button><button id="add">Adicionar</button><button id="tmp">+ Temporária</button></div>
 <div>Cor do dano</div><div class="row c" id="colors"></div>

@@ -15,11 +15,10 @@ paint();
 
 async function load() {
   const ids = await OBR.player.getSelection();
-  if (!ids?.length) { $("hp").value = ""; $("max").value = ""; $("msg").textContent = "Selecione um token para editar a vida."; return; }
-  if (ids.length !== 1) { $("msg").textContent = "Selecione apenas um token por vez."; return; }
+  if (!ids?.length) { $("hp").value = ""; $("max").value = ""; $("temp").value = ""; $("msg").textContent = "Selecione um token para editar a vida."; return; }
   const [t] = await OBR.scene.items.getItems(ids);
   const d = t?.metadata[KEY];
-  $("hp").value = d?.hp ?? ""; $("max").value = d?.max ?? "";
+  $("hp").value = d?.hp ?? ""; $("max").value = d?.max ?? ""; $("temp").value = d?.temp ?? "";
 }
 
 async function change(fn) {
@@ -27,7 +26,6 @@ async function change(fn) {
   try {
     const ids = await OBR.player.getSelection();
     if (!ids?.length) { $("msg").textContent = "Selecione um token para editar a vida."; return; }
-    if (ids.length !== 1) { $("msg").textContent = "Selecione apenas um token por vez."; return; }
     await OBR.scene.items.updateItems(ids, (items) => {
       for (const t of items) {
         const next = fn(t.metadata[KEY]);
@@ -65,7 +63,18 @@ $("set").onclick = () => {
   if (!(max > 0)) return ($("msg").textContent = "A vida máxima precisa ser maior que zero.");
   const raw = $("hp").value;
   const hp = raw === "" ? max : Math.max(0, Math.min(max, Math.floor(Number(raw))));
-  change((d) => ({ temp: d?.temp ?? 0, ev: d?.ev, hp, max }));
+  const temp = Math.max(0, Math.floor(Number($("temp").value)) || 0);
+  change((d) => ({ ev: d?.ev, temp, hp, max }));
+};
+$("del").onclick = async () => {
+  try {
+    const ids = await OBR.player.getSelection();
+    if (!ids?.length) { $("msg").textContent = "Selecione um token para editar a vida."; return; }
+    await OBR.scene.items.updateItems(ids, (items) => {
+      for (const t of items) delete t.metadata[KEY];
+    });
+    await load();
+  } catch { $("msg").textContent = "Sem permissão para editar este token."; }
 };
 $("sub").onclick = () => act("sub");
 $("add").onclick = () => act("add");

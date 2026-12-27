@@ -92,8 +92,8 @@ OBR.onReady(async () => {
   OBR.player.onChange((p) => { role = p.role; });
   await OBR.contextMenu.create({
     id: MENU,
-    icons: [{ icon: new URL("./icon.svg", import.meta.url).href, label: "HP Dinâmico", filter: { max: 1, every: [{ key: "type", value: "IMAGE" }] } }],
-    embed: { url: new URL("./menu.html", import.meta.url).href, height: 260 },
+    icons: [{ icon: new URL("./icon.svg", import.meta.url).href, label: "HP Dinâmico", filter: { every: [{ key: "type", value: "IMAGE" }, { key: "layer", value: "MAP", operator: "!=" }] } }],
+    embed: { url: new URL("./menu.html", import.meta.url).href, height: 340 },
   });
   const start = async (ready) => {
     drawn.clear(); seen.clear(); primed = false;
