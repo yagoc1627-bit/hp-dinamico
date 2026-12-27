@@ -92,7 +92,7 @@ OBR.onReady(async () => {
   OBR.player.onChange((p) => { role = p.role; });
   await OBR.contextMenu.create({
     id: MENU,
-    icons: [{ icon: new URL("./icon.svg", import.meta.url).href, label: "HP Dinâmico", filter: { some: [{ key: "layer", value: "CHARACTER" }, { key: "layer", value: "MOUNT" }] } }],
+    icons: [{ icon: new URL("./icon.svg", import.meta.url).href, label: "HP Dinâmico", filter: { max: 1, every: [{ key: "type", value: "IMAGE" }] } }],
     embed: { url: new URL("./menu.html", import.meta.url).href, height: 260 },
   });
   const start = async (ready) => {

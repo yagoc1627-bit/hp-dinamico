@@ -15,7 +15,8 @@ paint();
 
 async function load() {
   const ids = await OBR.player.getSelection();
-  if (!ids?.length) return;
+  if (!ids?.length) { $("hp").value = ""; $("max").value = ""; $("msg").textContent = "Selecione um token para editar a vida."; return; }
+  if (ids.length !== 1) { $("msg").textContent = "Selecione apenas um token por vez."; return; }
   const [t] = await OBR.scene.items.getItems(ids);
   const d = t?.metadata[KEY];
   $("hp").value = d?.hp ?? ""; $("max").value = d?.max ?? "";
@@ -25,7 +26,8 @@ async function change(fn) {
   $("msg").textContent = "";
   try {
     const ids = await OBR.player.getSelection();
-    if (!ids?.length) return;
+    if (!ids?.length) { $("msg").textContent = "Selecione um token para editar a vida."; return; }
+    if (ids.length !== 1) { $("msg").textContent = "Selecione apenas um token por vez."; return; }
     await OBR.scene.items.updateItems(ids, (items) => {
       for (const t of items) {
         const next = fn(t.metadata[KEY]);
