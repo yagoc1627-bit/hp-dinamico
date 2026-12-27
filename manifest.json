@@ -1,0 +1,16 @@
+{
+  "name": "HP Dinâmico",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "author": "Iago Cardoso",
+  "description": "Barras de vida, vida temporária e efeitos de dano e cura para Owlbear Rodeo.",
+  "icon": "https://yagoc1627-bit.github.io/hp-dinamico/icon.svg",
+  "background_url": "https://yagoc1627-bit.github.io/hp-dinamico/background.html",
+  "action": {
+    "title": "HP Dinâmico",
+    "icon": "https://yagoc1627-bit.github.io/hp-dinamico/icon.svg",
+    "popover": "https://yagoc1627-bit.github.io/hp-dinamico/index.html",
+    "width": 300,
+    "height": 210
+  }
+}
